@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#145c43">
+  <meta name="description" content="منصة متابعة مسابقات التوظيف وعروض العمل في ولاية الوادي">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>EL OUED EMPLOI PRO</title>
+  <style>
+    :root{--green:#145c43;--green2:#1d805c;--mint:#e8f4ed;--bg:#f4f7f5;--ink:#17251f;--muted:#6b7c73;--line:#e1e9e4;--white:#fff;--orange:#a75b10;--red:#a93232}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+    header{background:linear-gradient(135deg,#104b38,#21835d);color:white;padding:24px 18px 20px;border-radius:0 0 25px 25px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:800;font-size:18px;letter-spacing:.3px}.sub{font-size:12px;opacity:.85;margin-top:7px}
+    .bell{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:13px;padding:10px 12px;font-size:19px}
+    .hero{margin-top:24px}.hero h1{font-size:23px;line-height:1.5;margin:0 0 5px}.hero p{font-size:13px;opacity:.9;margin:0}
+    main{max-width:760px;margin:auto;padding:16px 14px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}
+    .stat,.panel,.job{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:13px;box-shadow:0 4px 14px #183d2810}
+    .stat b{display:block;font-size:22px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.section-head h2{font-size:16px;margin:0}.hint{font-size:11px;color:var(--muted)}
+    .filters{display:flex;gap:8px;overflow:auto;padding:2px 0 9px}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:9px 13px;font-size:12px;color:#42564b}.chip.active{background:var(--green);color:white;border-color:var(--green)}
+    input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;font:14px Tahoma,Arial;color:var(--ink);outline:none}
+    .search{margin-top:13px}.job{margin:10px 0;padding:15px}.jobtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.job h3{font-size:16px;margin:0 0 6px}.company{font-size:12px;color:var(--muted)}
+    .tag{display:inline-block;background:var(--mint);color:var(--green);padding:5px 9px;border-radius:30px;font-size:10px;font-weight:bold}.tag.orange{background:#fff1df;color:var(--orange)}
+    .details{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;color:#5e7066;font-size:11px}.details span{background:#f6f8f6;padding:6px 8px;border-radius:8px}
+    .job p{font-size:12px;line-height:1.7;color:#46584e;margin:8px 0}.actions{display:flex;gap:8px;margin-top:12px}.btn{border:0;border-radius:11px;padding:10px 13px;font-weight:bold;font-size:12px;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:var(--mint);color:var(--green)}
+    .empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:4}
+    .nav{border:0;background:none;color:#718078;font-size:10px;display:grid;gap:4px;justify-items:center}.nav b{font-size:18px}.nav.active{color:var(--green);font-weight:bold}
+    .panel{margin-top:15px}.panel h3{margin:0 0 12px;font-size:15px}.panel label{display:block;font-size:12px;margin:10px 0 6px;color:#53665b}.panel .btn{width:100%;margin-top:12px}
+    .notice{font-size:11px;color:var(--muted);line-height:1.7}.hidden{display:none!important}
+    footer{text-align:center;color:#849188;font-size:10px;padding:22px 0}
+    @media(min-width:600px){main{padding-top:22px}.job{padding:18px}.hero h1{font-size:27px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="top"><div><div class="brand">EL OUED EMPLOI PRO</div><div class="sub">منصة التوظيف وعروض العمل – ولاية الوادي</div></div><button class="bell" id="notifyBtn" aria-label="تفعيل الإشعارات">♧</button></div>
+  <div class="hero"><h1>فرصتك القادمة تبدأ من هنا</h1><p>تابع الجديد والحصري، واحفظ الإعلانات المهمة ولا تفوّت آجال الترشح.</p></div>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b id="totalCount">0</b><span>إجمالي الإعلانات</span></div>
+    <div class="stat"><b id="newCount">0</b><span>جديد / حصري</span></div>
+    <div class="stat"><b id="openCount">0</b><span>ترشح مفتوح</span></div>
+  </div>
+  <div class="section-head"><h2>اكتشف الإعلانات</h2><span class="hint" id="updatedAt">بيانات التطبيق</span></div>
+  <input class="search" id="searchInput" placeholder="ابحث عن منصب، مؤسسة، بلدية أو تخصص...">
+  <div class="filters" id="filters">
+    <button class="chip active" data-filter="all">الكل</button>
+    <button class="chip" data-filter="new">الحصري والجديد</button>
+    <button class="chip" data-filter="open">التسجيل مفتوح</button>
+    <button class="chip" data-filter="future">فرص مستقبلية</button>
+    <button class="chip" data-filter="admin">إداري</button>
+    <button class="chip" data-filter="it">إعلام آلي</button>
+    <button class="chip" data-filter="private">القطاع الخاص</button>
+    <button class="chip" data-filter="saved">المحفوظات</button>
+  </div>
+  <div id="jobsList"></div>
+  <section class="panel" id="adminPanel">
+    <h3>＋ إضافة إعلان إلى التطبيق</h3>
+    <p class="notice">هذه النسخة الأولية تحفظ الإعلانات على هذا الهاتف فقط. ربط المصادر التلقائي وقاعدة البيانات السحابية سيكونان في المرحلة التالية.</p>
+    <label>المنصب</label><input id="fTitle" placeholder="مثال: عون إدارة">
+    <label>المؤسسة</label><input id="fCompany" placeholder="اسم المؤسسة">
+    <label>البلدية</label><input id="fTown" placeholder="مثال: قمار">
+    <label>التصنيف</label><select id="fCategory"><option value="admin">إداري</option><option value="it">إعلام آلي</option><option value="private">قطاع خاص</option><option value="other">أخرى</option></select>
+    <label>حالة الإعلان</label><select id="fStatus"><option value="open">التسجيل مفتوح</option><option value="future">مستقبلي مؤكد</option><option value="new">جديد – يحتاج تحققاً</option></select>
+    <label>تاريخ آخر أجل (اختياري)</label><input id="fDeadline" type="date">
+    <label>رابط الإعلان الأصلي</label><input id="fUrl" type="url" placeholder="https://...">
+    <label>تفاصيل وشروط</label><textarea id="fDesc" rows="3" placeholder="الشهادة، عدد المناصب، طريقة التقديم..."></textarea>
+    <button class="btn primary" id="addBtn">حفظ الإعلان على هذا الهاتف</button>
+  </section>
+  <footer>EL OUED EMPLOI PRO · نسخة أولية قابلة للتطوير</footer>
+</main>
+<nav class="bottom">
+  <button class="nav active" data-go="top"><b>⌂</b>الرئيسية</button>
+  <button class="nav" data-go="new"><b>✦</b>الجديد</button>
+  <button class="nav" data-go="saved"><b>♡</b>المحفوظات</button>
+  <button class="nav" data-go="adminPanel"><b>＋</b>إضافة</button>
+</nav>
+<script>
+const KEY='eloued_jobs_v1';
+const demo=[
+ {id:'demo1',title:'مثال توضيحي – عون إدارة',company:'مثال تجريبي (ليس إعلاناً حقيقياً)',town:'الوادي',category:'admin',status:'new',deadline:'',url:'',desc:'هذا سجل تجريبي لشرح شكل الإعلان فقط. احذفه أو استبدله بإعلان موثق ورابطه الأصلي.',saved:false,verified:false},
+ {id:'demo2',title:'مثال توضيحي – تقني سامٍ في الإعلام الآلي',company:'مثال تجريبي (ليس إعلاناً حقيقياً)',town:'قمار',category:'it',status:'future',deadline:'',url:'',desc:'لا يمثل هذا السجل مسابقة مفتوحة أو مرتقبة بالفعل. أضف فقط الفرص التي تحققت من مصدرها.',saved:false,verified:false}
+];
+let jobs=JSON.parse(localStorage.getItem(KEY)||'null')||demo;
+let filter='all';
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(jobs))}
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function statusLabel(s){return s==='open'?'التسجيل مفتوح':s==='future'?'فرصة مستقبلية':'جديد – تحقق من التفاصيل'}
+function render(){
+ const q=$('searchInput').value.trim().toLowerCase();
+ let list=jobs.filter(j=>{
+  const hay=[j.title,j.company,j.town,j.desc].join(' ').toLowerCase();
+  if(q&&!hay.includes(q))return false;
+  if(filter==='new'&&j.status!=='new')return false;
+  if(filter==='open'&&j.status!=='open')return false;
+  if(filter==='future'&&j.status!=='future')return false;
+  if(filter==='admin'&&j.category!=='admin')return false;
+  if(filter==='it'&&j.category!=='it')return false;
+  if(filter==='private'&&j.category!=='private')return false;
+  if(filter==='saved'&&!j.saved)return false;
+  return true;
+ });
+ $('totalCount').textContent=jobs.length;
+ $('newCount').textContent=jobs.filter(j=>j.status==='new').length;
+ $('openCount').textContent=jobs.filter(j=>j.status==='open').length;
+ $('jobsList').innerHTML=list.length?list.map(j=>`<article class="job">
+ <div class="jobtop"><div><h3>${safe(j.title)}</h3><div class="company">${safe(j.company)} · ${safe(j.town)}</div></div><span class="tag ${j.status==='future'?'orange':''}">${statusLabel(j.status)}</span></div>
+ <div class="details"><span>${j.category==='it'?'إعلام آلي':j.category==='admin'?'إداري':j.category==='private'?'قطاع خاص':'أخرى'}</span>${j.deadline?`<span>آخر أجل: ${safe(j.deadline)}</span>`:''}<span>${j.verified?'مصدر متحقق':'غير متحقق – راجع المصدر'}</span></div>
+ <p>${safe(j.desc)}</p><div class="actions">${j.url?`<a class="btn secondary" href="${safe(j.url)}" target="_blank" rel="noopener">الإعلان الأصلي ↗</a>`:''}<button class="btn secondary" onclick="toggleSave('${j.id}')">${j.saved?'إزالة من المحفوظات':'♡ حفظ'}</button><button class="btn secondary" onclick="removeJob('${j.id}')">حذف</button></div></article>`).join(''):'<div class="empty">لا توجد إعلانات مطابقة حالياً.</div>';
+}
+window.toggleSave=id=>{jobs=jobs.map(j=>j.id===id?{...j,saved:!j.saved}:j);persist();render()};
+window.removeJob=id=>{if(confirm('حذف هذا الإعلان؟')){jobs=jobs.filter(j=>j.id!==id);persist();render()}};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('searchInput').addEventListener('input',render);
+$('addBtn').onclick=()=>{
+ const title=$('fTitle').value.trim(),company=$('fCompany').value.trim();
+ if(!title||!company){alert('يرجى إدخال المنصب والمؤسسة.');return}
+ const url=$('fUrl').value.trim();if(url&&!/^https?:\/\//i.test(url)){alert('الرابط يجب أن يبدأ بـ https:// أو http://');return}
+ jobs.unshift({id:'j'+Date.now(),title,company,town:$('fTown').value.trim()||'غير محدد',category:$('fCategory').value,status:$('fStatus').value,deadline:$('fDeadline').value,url,desc:$('fDesc').value.trim(),saved:false,verified:false});
+ persist();['fTitle','fCompany','fTown','fDeadline','fUrl','fDesc'].forEach(id=>$(id).value='');filter='all';document.querySelectorAll('.chip').forEach((x,i)=>x.classList.toggle('active',i===0));render();alert('تم حفظ الإعلان على هذا الهاتف.');
+};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('المتصفح لا يدعم إشعارات الويب.');return}const p=await Notification.requestPermission();alert(p==='granted'?'تم السماح بالإشعارات. تذكّر أن التنبيهات التلقائية تحتاج إلى ربط خادم في المرحلة التالية.':'لم يتم السماح بالإشعارات.')};
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{if(b.dataset.go==='new'){filter='new';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.filter==='new'));render();window.scrollTo({top:400,behavior:'smooth'})}else if(b.dataset.go==='saved'){filter='saved';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.filter==='saved'));render();window.scrollTo({top:400,behavior:'smooth'})}else if(b.dataset.go==='adminPanel')$('adminPanel').scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
